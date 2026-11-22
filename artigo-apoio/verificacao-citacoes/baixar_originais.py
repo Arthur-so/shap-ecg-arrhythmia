@@ -20,11 +20,11 @@ ARXIV = {
     "quantus": "2202.06861", "wagner": "2305.17043v2", "baer_a": "2502.17022",
     "baer_b": "2506.11790", "he": "1512.03385", "smilkov": "1706.03825",
     "lipton": "1402.1892", "metaquantus": "2302.07265", "lundberg": "1705.07874v2",
-    "dasgupta": "2202.00734v1", "serramazza24": "2406.12507",
+    "dasgupta": "2202.00734v1", "serramazza24": "2406.12507", "hong": "2001.01550",
 }
 EPMC = {
     "arends": "PMC12980500", "ravindran": "PMC10584975", "hicks": "PMC8154909",
-    "simic": "PMC12284047", "cui": "PMC10470463", "vandenberk": "PMC4937268",
+    "simic": "PMC12284047", "cui": "PMC10470463", "vandenberk": "PMC4937268", "somani": "PMC8350862",
 }
 LOCAIS = {
     "suh": "computers-in-biology-and-medicine.pdf",
