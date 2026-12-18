@@ -59,3 +59,5 @@ artigo/*.out
 artigo/*.blg
 artigo/*.bbl
 artigo/main.pdf
+artigo/*.loc
+artigo/*.soc

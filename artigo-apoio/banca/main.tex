@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{array}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.2ex plus 0.5ex minus .2ex}{0.6ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus 0.4ex minus .2ex}{0.4ex}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\newcommand{\Mx}[1]{\textit{#1}}
+
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Respostas às Observações da Banca}} \\[0.25em]
+    {\normalsize Avaliação das Explicações SHAP em Redes Neurais Profundas para Classificação de Arritmias Cardíacas em ECG} \\[0.2em]
+    \textbf{Aluno:} Arthur Santos de Oliveira (RA: 156297) \quad \textbf{Orientador:} Prof.\ Dr.\ Luis Augusto Martins Pereira \\[0.15em]
+    \textbf{Data:} 14/12/2026
+\end{center}
+\vspace{-0.6em}
+\hrule
+\vspace{0.5em}
+
+As alterações feitas no artigo estão destacadas em azul nas páginas 3 e 4.
+
+\section{Origem da base de dados e citação [23]}
+A citação [23] está correta: os dados usados são os da versão do CPSC2018 distribuída pelo desafio PhysioNet/CinC 2020. Na Seção II-A, foi acrescentada a origem da base (Liu et al.\ [5]) e o que essa versão modificou:
+\begin{quote}
+Foi usada a base do \textit{China Physiological Signal Challenge} 2018 (CPSC2018) [5], na versão do desafio PhysioNet/CinC 2020, que manteve os sinais e os diagnósticos originais, gravou os registros no formato WFDB e acrescentou aos diagnósticos códigos SNOMED CT [23]. Essa versão tem 6\,877 ECGs de 12 derivações amostrados a 500~Hz, com duração de 6 a 60~s [1].
+\end{quote}
+
+\section{Comparação do F1 com o de Zhang et al.}
+Sem alteração: a comparação já consta na Tabela~III e na Seção III-A.
+
+\section{GradientSHAP, SHAP e número de amostras}
+Na Seção II-C, foi acrescentado ao fim do parágrafo sobre os 200 sorteios:
+\begin{quote}
+Mais sorteios reduzem o erro dessa estimativa, mas não a aproximam dos valores SHAP exatos: o valor esperado que o GradientSHAP estima coincide com eles apenas se os atributos forem independentes e o modelo for linear [28]. Sem essas hipóteses, os valores SHAP são a média sobre todas as ordens em que os atributos podem ser considerados [7], enquanto o GradientSHAP segue só o caminho reto entre a referência e o ECG [26].
+\end{quote}
+
+\section{Explicação mais didática do GradientSHAP}
+Sem alteração: a observação se referia à apresentação, e não ao artigo.
+
+
+\end{document}

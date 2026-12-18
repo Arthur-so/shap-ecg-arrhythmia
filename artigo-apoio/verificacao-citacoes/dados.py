@@ -11,6 +11,8 @@ FONTES = {
     "arxiv": "PDF do arXiv (baixado em 12/11/2026)",
     "epmc": "Texto completo no Europe PMC (sem paginação; indicada a seção)",
     "web": "Página do periódico/repositório consultada por ferramenta de leitura web (texto resumido, não o PDF)",
+    "bioc": "Texto completo do PMC pela API BioC (sem paginação; indicada a seção)",
+    "doc": "Página de documentação do software (consultada em 14/12/2026)",
     "meta": "Só metadados (Europe PMC); citação de software, sem afirmação sobre o conteúdo",
 }
 
@@ -56,6 +58,8 @@ REFS = [
    "The exact computation of SHAP values is challenging. However, by combining insights from current additive feature attribution methods, we can approximate them. || Kernel SHAP (Linear LIME + Shapley values) Linear LIME uses a linear explanation model to locally approximate f || Deep SHAP (DeepLIFT + Shapley values) While Kernel SHAP can be used on any model, including deep models, it is natural to ask whether there is a way to leverage extra knowledge about the compositional nature of deep networks to improve computational performance.", "p. 5 e p. 7"),
   ("Metodologia II-C", "O GradientSHAP aproxima os valores SHAP.",
    "These are the Shapley values of a conditional expectation function of the original model", "p. 4 (definição dos valores SHAP; a aproximação por gradientes vem de [8])"),
+  ("Metodologia II-C (banca, B3)", "Sem as hipóteses de independência e linearidade, os valores SHAP são a média sobre todas as ordens dos atributos.",
+   "When the model is non-linear or the input features are not independent, however, the order in which features are added to the expectation matters, and the SHAP values arise from averaging the", "p. 5"),
  ]),
  (12, "adebayo2018", "Adebayo et al. (2018), NeurIPS", "local (MPRT.pdf, arXiv v3)", [
   ("Introdução, 5.º parágrafo (detector de bordas) e 7.º (randomização)", "Inspeção visual é guia fraco; métricas de randomização verificam se a explicação depende do modelo.",
@@ -81,7 +85,7 @@ REFS = [
   ("Tabela II (métricas)", "Complexity como entropia das frações de importância.",
    "If every feature had equal attribution, the explanation would be complex (even if it is faithful). The simplest explanation would be concentrated on one feature. We define complexity as the entropy of P_g.", "p. 2"),
  ]),
- (38, "suh2024", "Suh et al. (2024), Comput. Biol. Med. 182:109088", "local (computers-in-biology-and-medicine.pdf)", [
+ (39, "suh2024", "Suh et al. (2024), Comput. Biol. Med. 182:109088", "local (computers-in-biology-and-medicine.pdf)", [
   ("Discussão IV-A", "Faithfulness Correlation do DeepSHAP entre 0,41 e 0,63, a maior entre os onze métodos.",
    "Tabela 4 e Tabelas F.1-F.3: DeepSHAP 0.409 (1) no ICENTIA11K, 0.591 (1) no MITDB, 0.634 (1) no SVDB, 0.532 (1) no INCARTDB; entre parênteses, a posição.", "p. 8 e p. 17-18"),
  ]),
@@ -125,9 +129,13 @@ REFS = [
   ("Metodologia II-F", "O valor de substituição pode carregar informação em séries temporais.",
    "replacing features with standard techniques (class means or zeros) might be relevant information in time series.", "p. 2"),
  ]),
- (23, "perezalday2020", "Perez Alday et al. (2020), Physiol. Meas. 41(12):124003", "web (PMC8015789)", [
-  ("Metodologia II-A", "Distribuição do desafio PhysioNet/CinC 2020; 6 877 registros de treino do CPSC; 500 Hz.",
-   "Tabela 2 do artigo: CPSC Training, 6 877 registros, 500 Hz (conferido na página do PMC por ferramenta de leitura web, 12/11/2026).", "Tabela 2"),
+ (23, "perezalday2020", "Perez Alday et al. (2020), Physiol. Meas. 41(12):124003", "bioc (PMC8015789)", [
+  ("Metodologia II-A", "Versão do desafio PhysioNet/CinC 2020, com os registros de treino do CPSC2018; 6 877 registros; 500 Hz.",
+   "The first source is the China Physiological Signal Challenge 2018 (CPSC2018), held during the 7th International Conference on Biomedical Engineering and Biotechnology in Nanjing, China. || CPSC Training 6877 15.9 60.2 54%/46% 500", "Methods e Tabela 2"),
+  ("Metodologia II-A", "Essa versão manteve os sinais e os diagnósticos originais, gravou os registros no formato WFDB e acrescentou códigos SNOMED CT aos diagnósticos.",
+   "All data were provided in MATLAB- and WFDB-compatible format. Each ECG recording had a binary MATLAB v4 file for the ECG signal data and an associated text file in WFDB header format describing the recording and patient attributes, including the diagnosis or diagnoses, i.e. the labels for the recording. We did not change the original data or labels from the databases, except (1) to provide consistent and Health Insurance Portability and Accountability Act (HIPAA)-compliant identifiers for age and sex, (2) to add approximate SNOMED CT codes as the diagnoses for the recordings, and (3) to change the amplitude resolution to save the data as integers as required for WFDB format.", "Methods"),
+  ("Metodologia II-A (origem dos arquivos, sem citação no artigo)", "Os arquivos usados são os dessa versão.",
+   "Conferido em 11/12/2026: o código usou a cópia no Kaggle (physionet/china-physiological-signal-challenge-in-2018, publicada em 15/06/2020, licença CC0), com os registros A0001-A6877 em Training_WFDB/ (.mat MATLAB v4 + .hea com #Dx em SNOMED CT). O A0001.hea dessa cópia tem os mesmos ganhos, offsets e diagnóstico (59118001) do arquivo oficial da PhysioNet (challenge-2020 v1.0.2, training/cpsc_2018/g1/A0001.hea); só a formatação do cabeçalho difere.", "--"),
  ]),
  (24, "he2016", "He et al. (2016), CVPR", "arxiv (1512.03385)", [
   ("Metodologia II-B", "Cada bloco aprende um resíduo em relação à entrada, somada por um atalho.",
@@ -146,6 +154,8 @@ REFS = [
  (26, "sundararajan2017", "Sundararajan, Taly e Yan (2017), ICML", "arxiv (1703.01365)", [
   ("Metodologia II-C", "Gradientes calculados ao longo do caminho entre referência e entrada.",
    "We consider the straightline path [...] from the baseline x' to the input x, and compute the gradients at all points along the path. Integrated gradients are obtained by cumulating these gradients.", "p. 3"),
+  ("Metodologia II-C (banca, B3)", "O GradientSHAP segue só o caminho reto entre a referência e a entrada; o método de Shapley (Shapley-Shubik) faz a média sobre os caminhos de todas as ordens dos atributos e dá atribuições diferentes.",
+   "Notice that integrated gradients is a path method for the straightline path specified || In this method, the attribution is the average of those from n! extremal paths; here n is the number of features. Here each such path considers an ordering of the input features, and sequentially changes the input feature from its value at the baseline to its value at the input. This method yields attributions that are different from integrated gradients.", "p. 4 e p. 5"),
  ]),
  (6, "turbe2023", "Turbé et al. (2023), Nat. Mach. Intell. 5:250-260", "local", [
   ("Introdução, 3.º parágrafo", "Métodos post hoc explicam um modelo já treinado.",
@@ -161,15 +171,15 @@ REFS = [
   ("Metodologia II-C", "O ruído suaviza oscilações locais do gradiente.",
    "the derivative of the function Sc may fluctuate sharply at small scales. In other words, the apparent noise one sees in a sensitivity map may be due to essentially meaningless local variations in partial derivatives.", "p. 2"),
  ]),
- (28, "cui2023", "Cui et al. (2023), Front. Comput. Neurosci. 17:1232925", "epmc (PMC10470463)", [
+ (29, "cui2023", "Cui et al. (2023), Front. Comput. Neurosci. 17:1232925", "epmc (PMC10470463)", [
   ("Metodologia II-D (1.º motivo) e Discussão IV-E (Limitações)", "Alterar pontos isolados injeta ruído de alta frequência no sinal; perturbar trechos contíguos introduz menos desse ruído.",
    "we perturbed the input sample locally in small patches with fixed length n instead of n random points from different parts of the sample. In this way, we can evaluate the local accuracy of the contribution map while introducing less high-frequency noise to EEG signals.", "seção 4.2.1 (p. 5 do PDF publicado)"),
  ]),
- (30, "serramazza2024", "Serramazza, Le Nguyen e Ifrim (2024), arXiv:2406.12507", "arxiv", [
+ (31, "serramazza2024", "Serramazza, Le Nguyen e Ifrim (2024), arXiv:2406.12507", "arxiv", [
   ("Metodologia II-D", "Agrupar pontos consecutivos melhorou as métricas de perturbação.",
    "We also improved the AUC scores of attribution methods, while reducing running time, by using chunking, i.e., grouping consecutive features in each channel.", "p. 16"),
  ]),
- (29, "simic2025", "Šimić, Veas e Sabol (2025), Sci. Rep. 15:26607", "epmc (PMC12284047)", [
+ (30, "simic2025", "Šimić, Veas e Sabol (2025), Sci. Rep. 15:26607", "epmc (PMC12284047)", [
   ("Metodologia II-D (1.º motivo)", "Perturbações inadequadas podem afastar o sinal da distribuição de treino, e a saída muda por esse deslocamento, e não pela importância dos pontos alterados.",
    "Moreover, our motivation stems from initial experiments where we observed the potentially devastating consequences of selecting an unsuitable PM. This resulted in abrupt changes in a classifiers predicted class probability from 1 to 0 after minimal perturbations, regardless of the features' actual relevance, due to shifts in the data distribution.", "Introdução"),
   ("Metodologia II-D (2.º motivo)", "Tamanho fixo de região recomendado por Šimić et al.",
@@ -185,7 +195,7 @@ REFS = [
   ("Introdução, 5.º parágrafo, e Discussão IV-C", "O viés coloca a relevância no pico R mesmo em tarefas sobre as ondas P e T.",
    "IG and LRP attribute the largest fraction of relevance to the R-peak even if the R-peak is not directly relevant for the given task (e.g., for predicting the P-wave or T-wave amplitude).", "p. 8"),
  ]),
- (31, "makowski2021", "Makowski et al. (2021), Behav. Res. Methods 53(4):1689-1696", "meta", [
+ (32, "makowski2021", "Makowski et al. (2021), Behav. Res. Methods 53(4):1689-1696", "meta", [
   ("Metodologia II-D", "Picos R detectados com o NeuroKit2.",
    "Citação de software (biblioteca usada no código, versão 0.2.13). Metadados conferidos no Europe PMC (DOI 10.3758/s13428-020-01516-y).", "--"),
  ]),
@@ -195,15 +205,15 @@ REFS = [
   ("Metodologia II-D", "Bloqueios de ramo definidos por QRS de 120 ms ou mais.",
    "we tested the prediction errors on subgroups with bundle branch blocks (QRS >= 120 ms) or first-degree AV block (PR > 220 ms).", "Resultados"),
  ]),
- (32, "vandenberk2016", "Vandenberk et al. (2016), J. Am. Heart Assoc. 5(6):e003264", "epmc (PMC4937268)", [
+ (33, "vandenberk2016", "Vandenberk et al. (2016), J. Am. Heart Assoc. 5(6):e003264", "epmc (PMC4937268)", [
   ("Metodologia II-D", "Bazett é a correção mais usada e sobrecorrige em frequências altas.",
    "The current clinical standard is the most widely used Bazett formula, but with this formula, there is a known overcorrection at high heart rates and undercorrection at lower heart rates.", "Introdução"),
  ]),
- (33, "fouladgar2022", "Fouladgar, Alirezaie e Främling (2022), IEEE Access 10", "local", [
+ (34, "fouladgar2022", "Fouladgar, Alirezaie e Främling (2022), IEEE Access 10", "local", [
   ("Metodologia II-E", "Sem normalização, escores de escala menor podem parecer menos sensíveis só pela escala.",
    "IG and LIME provide a lower sensitivity scale than SG in all the metrics and settings, potentially due to the lower scale of important scores generated by IG and LIME", "p. 1 (p. 23995 da revista)"),
  ]),
- (35, "alvarezmelis2018", "Alvarez-Melis e Jaakkola (2018), NeurIPS", "local (faithest.pdf, arXiv v2)", [
+ (36, "alvarezmelis2018", "Alvarez-Melis e Jaakkola (2018), NeurIPS", "local (faithest.pdf, arXiv v2)", [
   ("Tabela II (métricas)", "Faithfulness Estimate: retirar cada atributo e correlacionar com a queda.",
    "a common approach to measuring the faithfulness of relevance scores with respect to the model they are explaining relies on a proxy notion of importance: observing the effect of removing features on the model's prediction.", "p. 6 (seção 5.3)"),
  ]),
@@ -215,7 +225,7 @@ REFS = [
   ("Tabela II (métricas)", "Max-Sensitivity: maior mudança da explicação numa vizinhança.",
    "we consider a closely related measure, we term max-sensitivity, that measures the maximum change in the explanation with a small perturbation of the input x.", "p. 5 (Definição 3.1)"),
  ]),
- (36, "dasgupta2022", "Dasgupta, Frost e Moshkovitz (2022), ICML", "arxiv (2202.00734v1)", [
+ (37, "dasgupta2022", "Dasgupta, Frost e Moshkovitz (2022), ICML", "arxiv (2202.00734v1)", [
   ("Metodologia II-F", "A explicação precisa ser resumida em poucos valores possíveis para que explicações iguais apareçam.",
    "This bias arises from the inability to correctly assess faithfulness for explanations π that appear 0 or 1 times in the data. One way to make this term small, say < , is to have n comparable to the size of range(e). In this way, we see that the ease of evaluating the faithfulness of explanations depends on the level of compression they achieve.", "p. 11"),
   ("Tabela II (métricas) e Discussão IV-B", "Consistency: instâncias com a mesma explicação devem ter a mesma predição; usa as predições do modelo.",
@@ -225,7 +235,7 @@ REFS = [
   ("Introdução, 7.º parágrafo, Tabela II (métricas) e Discussão IV-B", "Random Logit: comparar mapas da classe verdadeira e de outra classe; motivado por mapas insensíveis à classe.",
    "Random Logit: We display the difference of saliency maps explaining the ground-truth and a random logit [...]. As the logit value is responsible for the predicted class, the saliency maps should change. || Our findings show that many modified BP methods are prone to class-insensitive explanations", "p. 5 e p. 2"),
  ]),
- (37, "hedstrom2023emprt", "Hedström et al. (2023), XAI in Action @ NeurIPS (eMPRT)", "local (EfficientSmoothMPRT.pdf)", [
+ (38, "hedstrom2023emprt", "Hedström et al. (2023), XAI in Action @ NeurIPS (eMPRT)", "local (EfficientSmoothMPRT.pdf)", [
   ("Tabela II (métricas) e Metodologia II-F", "eMPRT: aumento relativo da complexidade entre o modelo original e o totalmente randomizado.",
    "This test effectively removes the layer-by-layer pairwise comparison between e and ê and instead compute the relative rise in explanation complexity using only two model states, i.e., the original- and fully randomised model.", "p. 4-5 (Definição 3)"),
  ]),
@@ -235,11 +245,11 @@ REFS = [
   ("Discussão IV-A", "Métodos baseados em SHAP entre os de maior sensibilidade; gradientes ruidosos e fracos nesse critério.",
    "Results show larger values for Lime and Shap-based approaches. || Generally, gradient-based methods are fast, show high Infidelity, label dependency but are noisy, not continuous, and suffer concerning the Sensitivity.", "p. 6 (Tabela 6) e p. 11"),
  ]),
- (39, "ravindran2023", "Sujatha Ravindran e Contreras-Vidal (2023), Sci. Rep. 13:17709", "epmc (PMC10584975)", [
+ (40, "ravindran2023", "Sujatha Ravindran e Contreras-Vidal (2023), Sci. Rep. 13:17709", "epmc (PMC10584975)", [
   ("Discussão IV-B", "Em EEG simulado, Input × Gradient foi preciso e específico da classe e do modelo.",
    "DeepLift, Input × Gradient, and LRP was found to be both accurate as well as robust in all three cases (spatial, temporal, and spectral).", "Discussão (robustez = não ser insensível à randomização de rótulos e pesos)"),
  ]),
- (34, "hedstrom2023metaquantus", "Hedström et al. (2023), TMLR (MetaQuantus)", "arxiv (2302.07265)", [
+ (35, "hedstrom2023metaquantus", "Hedström et al. (2023), TMLR (MetaQuantus)", "arxiv (2302.07265)", [
   ("Metodologia II-F", "Não se recomenda estimar a qualidade das explicações por uma única categoria.",
    "Relying on only one category to estimate explanation quality is therefore not recommended.", "p. 13"),
   ("Discussão IV-C", "A complexidade foi a categoria menos confiável; não se recomenda usar uma única categoria.",
@@ -262,6 +272,8 @@ REFS = [
  (5, "liu2018", "Liu et al. (2018), J. Med. Imaging Health Inform. 8(7):1368-1373", "atribuição conferida em Zhang et al. [1]", [
   ("Introdução, 2.º parágrafo", "Origem da base CPSC2018 (citação de identificação da base, sem afirmação sobre o conteúdo do artigo).",
    "2018 China Physiological Signal Challenge dataset (CPSC2018) (Liu et al., 2018a) || Liu, F., Liu, C., Zhao, L., Zhang, X., Wu, X., Xu, X., Liu, Y., Ma, C., Wei, S., He, Z., et al. (2018a). An open access database for evaluating the algorithms of electrocardiogram rhythm and morphology abnormality detection.", "Zhang et al., p. 2 e referências (o texto de Liu et al. não foi acessado)"),
+  ("Metodologia II-A (banca, B1)", "Origem da base CPSC2018, citada também na Metodologia.",
+   "2018 China Physiological Signal Challenge dataset (CPSC2018) (Liu et al., 2018a)", "Zhang et al., p. 2"),
  ]),
  (4, "somani2021", "Somani et al. (2021), EP Europace 23(8):1179-1191", "epmc (PMC8350862)", [
   ("Introdução, 2.º parágrafo", "Redes profundas aprendem o diagnóstico diretamente do sinal, sem que um especialista defina as medidas a extrair (artigo de revisão).",
@@ -272,33 +284,39 @@ REFS = [
    "the amount of ECG data requiring analysis has grown too rapidly for human cardiologists to keep up. Therefore, analyzing ECG data automatically and accurately has become a hot research topic. || This left 191 papers among the initial 1,621 papers.", "p. 1 e p. 2"),
  ]),
 
+ (28, "captumdoc", "Captum, GradientShap -- API reference (captum.ai)", "doc (https://captum.ai/api/gradient_shap.html)", [
+  ("Metodologia II-C (banca, B3)", "O valor esperado estimado pelo GradientSHAP coincide com os valores SHAP apenas se os atributos forem independentes e o modelo for linear.",
+   "GradientShap makes an assumption that the input features are independent and that the explanation model is linear, meaning that the explanations are modeled through the additive composition of feature effects. Under those assumptions, SHAP value can be approximated as the expectation of gradients", "--"),
+ ]),
 ]
 
 CORRECOES = [
- ("Suh et al. [38]", "O texto dizia que a Faithfulness Correlation foi calculada em cinco bases e ponto a ponto.", "São quatro bases na avaliação automática (a quinta, PTB-XL, só na avaliação humana), e o artigo não deixa claro se o sorteio é ponto a ponto. Corrigido para quatro bases, sem afirmar ponto a ponto."),
+ ("Suh et al. [39]", "O texto dizia que a Faithfulness Correlation foi calculada em cinco bases e ponto a ponto.", "São quatro bases na avaliação automática (a quinta, PTB-XL, só na avaliação humana), e o artigo não deixa claro se o sorteio é ponto a ponto. Corrigido para quatro bases, sem afirmar ponto a ponto."),
  ("Arends et al. [22]", "O texto dizia que o comportamento das explicações foi descrito como semelhante entre classes de AUPRC alta e baixa.", "O artigo não diz isso. Mantido só o fato verificável (AUPRC média acima de 0,85 em oito das nove classes) e retirada a frase da Análise que atribuía ao artigo um tratamento descritivo por classe."),
  ("Arends et al. [22]", "O texto dizia correlação próxima de zero após a randomização.", "O artigo diz perda rápida de correlação, mas nem todos os métodos chegam a zero. Corrigido."),
  ("Gumpfer et al. [2]", "O texto dizia que o GradientSHAP cobriu bem o QRS nos bloqueios de ramo e ficou abaixo do acaso no ST (valor de -5,5% do fichamento).", "O valor está numa tabela que não foi possível conferir no texto extraído. Substituído pela frase verificável da p. 7 (falham na isquemia)."),
  ("Baer et al. [20]", "O texto dizia que a métrica chega a ordenar as classes ao contrário da verdade.", "O artigo diz que as métricas de perturbação e as baseadas na verdade conhecida frequentemente dão avaliações contraditórias. Corrigido para essa formulação."),
  ("Baer et al. [19]", "O texto dizia que os autores recomendam não ler a diferença entre classes como diferença de qualidade.", "A recomendação literal é complementar as médias agregadas com análise estratificada por classe. Corrigido."),
  ("Mercier et al. [9]", "O texto dizia que o GradientSHAP teve a maior sensibilidade entre os métodos de gradiente em seis conjuntos.", "Formulação do fichamento a partir de tabelas; substituída pelas frases literais do artigo (p. 6 e p. 11)."),
- ("Šimić et al. [29]", "O texto atribuía ao artigo que agrupar pontos melhora as métricas.", "O artigo trata de perturbações e do tamanho das regiões; a afirmação de melhora ficou só com Serramazza et al. [30]."),
- ("Fouladgar et al. [33]", "O texto dizia que a normalização evita o efeito de escala.", "O artigo só aponta o efeito de escala como causa provável; o texto agora diz isso, sem atribuir ao artigo a recomendação de normalizar."),
+ ("Šimić et al. [30]", "O texto atribuía ao artigo que agrupar pontos melhora as métricas.", "O artigo trata de perturbações e do tamanho das regiões; a afirmação de melhora ficou só com Serramazza et al. [31]."),
+ ("Fouladgar et al. [34]", "O texto dizia que a normalização evita o efeito de escala.", "O artigo só aponta o efeito de escala como causa provável; o texto agora diz isso, sem atribuir ao artigo a recomendação de normalizar."),
  ("Surawicz et al. (2009)", "Citada no texto de Metodologia e Resultados para a duração do QRS.", "Texto completo inacessível. Substituída por Hicks et al. [10], que definem bloqueio de ramo por QRS de 120 ms ou mais."),
- ("Bazett (1920)", "Citada como fonte da fórmula.", "Original inacessível. A fórmula e a sua limitação são citadas por Vandenberk et al. [32]."),
+ ("Bazett (1920)", "Citada como fonte da fórmula.", "Original inacessível. A fórmula e a sua limitação são citadas por Vandenberk et al. [33]."),
  ("Zhang et al. [1]", "O fichamento listava três autores (versão arXiv).", "A versão publicada na iScience tem quatro autores (Zhang, Yang, Yuan e Zhang); a referência usa a versão publicada."),
  ("Introdução (revisão v0.0.2)", "A frase dizia que, em redes profundas, a distribuição dos valores SHAP é aproximada a partir dos gradientes.", "Nem toda aproximação do SHAP usa gradientes: Lundberg e Lee [7] descrevem o Kernel SHAP e o Deep SHAP. O texto agora cita essas aproximações e apresenta o GradientSHAP como uma delas, baseada em gradientes, cujos valores são estimativas [9]."),
  ("Zhang et al. [1]", "Na versão anterior da Introdução, a frase sobre o uso do SHAP por Zhang et al. não dizia como ele foi calculado.", "O original diz que os valores SHAP foram calculados por um explicador baseado em gradientes (p. 15) e apresentados em visualizações (p. 7); o texto agora diz isso."),
- ("Cui et al. [28]", "Nas limitações, o texto dizia que retirar regiões contíguas cria menos descontinuidades.", "O artigo fala em introduzir menos ruído de alta frequência; o texto passou a usar essa formulação."),
+ ("Cui et al. [29]", "Nas limitações, o texto dizia que retirar regiões contíguas cria menos descontinuidades.", "O artigo fala em introduzir menos ruído de alta frequência; o texto passou a usar essa formulação."),
  ("Arends et al. [22]", "Na primeira versão da Introdução, o estudo era descrito pelos experimentos de concordância, randomização e perturbação.", "Na reescrita da Introdução, ficou só o dado usado no argumento (AUPRC média acima de 0,85 em oito classes); a concordância entre sementes continua citada nas limitações."),
  ("Introdução do TCC1", "Dados epidemiológicos (GBD 2025, World Heart Federation 2023) e a revisão de Manimaran et al. (2025).", "Textos não acessíveis para conferência; não foram usados no artigo."),
- ("Introdução (revisão v0.0.3)", "O parágrafo que abria com a avaliação em ECG e séries temporais citava Suh et al. (comparação de onze métodos), Gumpfer et al. e Baer et al.", "Suh et al. só descrevia o desenho do estudo, e o resultado de Gumpfer et al. já aparece no 5.º parágrafo; o parágrafo foi removido e só as frases de Baer et al. [16, 17] foram mantidas, no início do 7.º parágrafo. Suh et al. [38] continua citada na Discussão."),
+ ("Introdução (revisão v0.0.3)", "O parágrafo que abria com a avaliação em ECG e séries temporais citava Suh et al. (comparação de onze métodos), Gumpfer et al. e Baer et al.", "Suh et al. só descrevia o desenho do estudo, e o resultado de Gumpfer et al. já aparece no 5.º parágrafo; o parágrafo foi removido e só as frases de Baer et al. [16, 17] foram mantidas, no início do 7.º parágrafo. Suh et al. [39] continua citada na Discussão."),
  ("Zhang et al. [1] (verificação de 16/11/2026)", "Depois da retirada de Liu et al., a duração de 6 a 60 s ficou citada só com Perez Alday et al. [23], que dão apenas a duração média.", "Zhang et al. [1] voltou a ser citada na frase (p. 13: varying durations between 6 s and 60 s)."),
- ("Šimić et al. [29] (verificação de 16/11/2026)", "A Metodologia atribuía ao artigo que alterar pontos isolados afasta o sinal da distribuição e muda bruscamente a saída.", "O artigo atribui as mudanças bruscas a um método de perturbação inadequado. O texto passou a dizer que perturbações inadequadas podem afastar o sinal da distribuição."),
+ ("Šimić et al. [30] (verificação de 16/11/2026)", "A Metodologia atribuía ao artigo que alterar pontos isolados afasta o sinal da distribuição e muda bruscamente a saída.", "O artigo atribui as mudanças bruscas a um método de perturbação inadequado. O texto passou a dizer que perturbações inadequadas podem afastar o sinal da distribuição."),
  ('Liu et al. (2018) (revisão v0.0.4)', 'O artigo citava Liu et al. (2018) como origem da base CPSC2018, sem que o texto original tivesse sido acessado (a referência era conferida só por meio de Perez Alday et al.).', 'Liu et al. deixou de ser citada; a base passou a ser citada pela distribuição do desafio PhysioNet/CinC 2020 [23]. A lista passou a ter 36 referências, renumeradas pela ordem de aparição.'),
  ("Introdução (revisão do orientador, v1.0.0)", "A referência de Lundberg e Lee [7] aparecia três vezes no 4.º parágrafo (valor de base, soma das atribuições e aproximações); o orientador pediu a referência original do Kernel SHAP e do modelo linear local.", "A citação ficou uma única vez, em \"O SHAP é um desses métodos\", e o texto passou a dizer que o mesmo trabalho propôs o Kernel SHAP e o Deep SHAP (seção 4.1, p. 5 e p. 7); não foram acrescentadas referências ao LIME nem ao DeepLIFT."),
  ("Liu et al. (revisão do orientador, v1.0.0)", "O orientador pediu referência para a base CPSC2018 na Introdução.", "Liu et al. (2018) voltou a ser citada como origem da base; o texto original continua inacessível, e a atribuição foi conferida em Zhang et al. [1] (p. 2), que citam a base da mesma forma. Com Liu et al., Hong et al. e Somani et al., a lista passou a ter 39 referências, renumeradas pela ordem de aparição."),
  ("Introdução (revisão do orientador, v1.0.0)", "O orientador pediu referências de revisão para o diagnóstico automático do ECG e para o aprendizado direto do sinal.", "Foram acrescentadas a revisão sistemática de Hong et al. (2020) e a revisão de Somani et al. (2021), com os trechos conferidos. Na frase sobre o tema de pesquisa ativo, Hong et al. substituiu Zhang et al. no fim da frase, e Zhang et al. ficou só depois de \"difícil mesmo para cardiologistas experientes\", afirmação que Hong et al. não fazem."),
+ ("Metodologia II-A (banca, B1)", "A banca perguntou se a base condiz com a citação [23] e de onde foi baixada. O texto citava só a distribuição do desafio PhysioNet/CinC 2020.", "Conferido que os arquivos usados (cópia no Kaggle) são os dessa distribuição (formato e A0001.hea iguais ao da PhysioNet). O texto passou a citar Liu et al. [5] como origem da base e a dizer o que a versão do desafio mudou (formato WFDB e códigos SNOMED CT), com o texto completo de Perez Alday et al.; a cópia do Kaggle não foi citada, por decisão do aluno."),
+ ("Metodologia II-C (banca, B3)", "A banca perguntou a diferença entre GradientSHAP e SHAP e se mais sorteios aproximam o GradientSHAP do SHAP.", "Acrescentadas duas frases: mais sorteios reduzem o erro da estimativa, mas o valor estimado só coincide com os valores SHAP sob independência e linearidade (documentação do Captum [28]); a lista passou a ter 40 referências, renumeradas pela ordem de aparição); sem elas, os valores SHAP são a média sobre todas as ordens [7], e o GradientSHAP segue só o caminho reto [26]. A explicação mais didática do GradientSHAP sugerida depois da defesa não foi incorporada, por decisão do aluno."),
 ]
 
 PENDENCIAS = []

@@ -81,9 +81,6 @@ N.º efet. & BRD & AF & IAVB & CVP & CAP & STE & SNR & BRE & STD \\
 
 \paragraph{Dependência do modelo} Com os pesos da rede sorteados de novo, o mapa não ficou mais espalhado: o número efetivo de regiões passou de 24,1 para 22,9, e o aumento relativo da entropia foi $q = -0{,}015$, com apenas 37\% dos mapas com $q > 0$. No modelo aleatório, as duas regiões principais foram de QRS em 88\% dos mapas, contra 42\% no modelo treinado, em que essa fração variou entre as classes (95\% em BRE e 71\% em BRD, contra 2\% em IAVB e 6\% em STD). Ainda assim, a distância entre o mapa do modelo treinado e o do aleatório foi, em média, 8,7 vezes o piso, e a região principal coincidiu em apenas 5\% dos casos.
 
-\subsection{Robustez à definição das regiões}
-Nas 9 combinações de limites, a \CS\ global variou de 0,414 a 0,469 e o número efetivo de regiões, de 23,7 a 24,5 (Tabela~\ref{tab:robreg}). As pontas da ordem das classes se mantiveram em todas as combinações: na \CS, BRD foi a primeira e CAP e STE ocuparam as duas últimas posições; na \CX, BRD, AF e IAVB foram as três mais concentradas e STD, a mais espalhada. As métricas que exigem passar ECGs modificados pelo modelo não foram recalculadas com os limites alternativos.
-
 \begin{table}[!htb]\centering
 \caption{Os valores globais variam pouco com os limites das regiões. \CS\ e número efetivo de regiões (\CX) nas 9 combinações de limites; em negrito, a definição usada.}\label{tab:robreg}
 \begin{tabular}{ccccc}
@@ -101,5 +98,8 @@ Nas 9 combinações de limites, a \CS\ global variou de 0,414 a 0,469 e o númer
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Robustez à definição das regiões}
+Nas 9 combinações de limites, a \CS\ global variou de 0,414 a 0,469 e o número efetivo de regiões, de 23,7 a 24,5 (Tabela~\ref{tab:robreg}). As pontas da ordem das classes se mantiveram em todas as combinações: na \CS, BRD foi a primeira e CAP e STE ocuparam as duas últimas posições; na \CX, BRD, AF e IAVB foram as três mais concentradas e STD, a mais espalhada. As métricas que exigem passar ECGs modificados pelo modelo não foram recalculadas com os limites alternativos.
 
 Em relação à pergunta do estudo, nenhuma métrica reproduziu a ordem das classes pelo F1. A \CS\ e o \RL\ coincidiram com ela nas classes de melhor e de pior desempenho, enquanto as métricas de fidelidade e de robustez ordenaram as classes de outro modo, com BRD e BRE no alto; nas métricas em que a definição das regiões foi variada, essas pontas não dependeram dos limites escolhidos.

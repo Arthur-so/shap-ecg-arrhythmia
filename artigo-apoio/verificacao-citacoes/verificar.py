@@ -26,6 +26,7 @@ ARQUIVOS = {
     "ravindran2023": "ravindran", "hedstrom2023metaquantus": "metaquantus",
     "ismail2020": "ismail", "storas2025": "storas",
     "hong2020": "hong", "somani2021": "somani", "liu2018": "zhang",
+    "perezalday2020": "perezalday", "captumdoc": "captumdoc",
 }
 PT = re.compile(r"[ãçõáéíóúâê]|^(Tabela|Conferido|O artigo|README|Citação|Texto|Referência)")
 

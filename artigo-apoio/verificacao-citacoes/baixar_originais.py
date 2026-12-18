@@ -39,6 +39,12 @@ LOCAIS = {
     "adebayo": "MPRT.pdf",
     "fouladgar": "Metrics_and_Evaluations_of_Time_Series_Explanations_An_Application_in_Affect_Computing.pdf",
 }
+BIOC = {  # texto completo pela API BioC do PMC (o Europe PMC devolve erro 500 para este artigo)
+    "perezalday": "PMC8015789",
+}
+WEB = {  # páginas de documentação
+    "captumdoc": "https://captum.ai/api/gradient_shap.html",
+}
 PASTA_LOCAL = Path.home() / "Documentos/tcc/artigos-relacionados"
 
 
@@ -54,6 +60,15 @@ def main(saida: str) -> int:
         url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc}/fullTextXML"
         xml = urllib.request.urlopen(url, timeout=60).read().decode()
         texto = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", xml))
+        (out / f"{nome}.txt").write_text(texto)
+    for nome, pmc in BIOC.items():
+        url = f"https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/{pmc}/unicode"
+        xml = urllib.request.urlopen(url, timeout=60).read().decode()
+        texto = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", xml))
+        (out / f"{nome}.txt").write_text(texto)
+    for nome, url in WEB.items():
+        html = urllib.request.urlopen(url, timeout=60).read().decode()
+        texto = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
         (out / f"{nome}.txt").write_text(texto)
     for nome, arquivo in LOCAIS.items():
         subprocess.run(["pdftotext", str(PASTA_LOCAL / arquivo), str(out / f"{nome}.txt")], check=True)
